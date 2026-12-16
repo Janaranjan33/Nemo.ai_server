@@ -4,7 +4,7 @@ from collections import Counter
 import fitz
 Session = object
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
-from app.db.database import get_db
+from app.db.database import get_db, desc
 from app.models.models import User, Transaction, Budget, SavingsGoal, Conversation, Message, NotificationPreference
 from app.schemas.schemas import RegisterIn, LoginIn, ProfileIn, TransactionIn, BudgetIn, GoalIn, MessageIn
 from app.core.security import hash_password, verify_password, create_access_token

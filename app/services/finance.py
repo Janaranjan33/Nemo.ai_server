@@ -1,6 +1,6 @@
 def monthly_summary(db, user_id, month):
     from app.models.models import Transaction, Budget
-    rows = [r for r in db.query(Transaction).filter(Transaction.user_id == user_id).all() if r.transaction_date and r.transaction_date.startswith(month)]
+    rows = [r for r in db.query(Transaction).filter(Transaction.user_id == user_id).all() if r.transaction_date and r.transaction_date.isoformat().startswith(month)]
     income = sum(r.amount for r in rows if r.kind == "income")
     expenses = sum(r.amount for r in rows if r.kind == "expense")
     categories = {}
