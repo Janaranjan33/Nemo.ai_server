@@ -7,6 +7,7 @@ class Field:
 class Document:
     id = Field("id")
     def __init__(self, **values): self.__dict__.update(values)
+    def __getattr__(self, name): return None
 
 class User(Document): email = Field("email")
 class Transaction(Document): user_id = Field("user_id"); transaction_date = Field("transaction_date"); id = Field("id")
