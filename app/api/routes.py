@@ -171,7 +171,7 @@ def confirm_statement(data: list[TransactionIn], db: Session = Depends(get_db), 
 
 @router.get("/conversations")
 def conversations(db: Session = Depends(get_db), user: User = Depends(current_user)):
-    rows = db.query(Conversation).filter(Conversation.user_id == user.id).order_by(desc(Conversation.created_at)).all()
+    rows = db.query(Conversation).filter(Conversation.user_id == user.id).order_by(desc(Conversation.id)).all()
     return [{"id": c.id, "title": c.title, "created_at": c.created_at.isoformat()} for c in rows]
 
 @router.get("/conversations/{conversation_id}")
